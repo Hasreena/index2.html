@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Jagadesh!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: radial-gradient(ellipse at bottom, #0b0c2a 0%, #1a1a3d 100%);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 60px;
+            margin-top: 50px;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700, 0 0 40px #ffeb3b, 0 0 60px #ffeb3b;
+            animation: glow 2s infinite alternate;
+        }
+
+        p {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ffd700, 0 0 40px #ffeb3b, 0 0 60px #ffeb3b; }
+            to { text-shadow: 0 0 40px #ffd700, 0 0 60px #ffeb3b, 0 0 100px #fff; }
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(45deg, white, transparent);
+            opacity: 0.8;
+            transform: rotate(45deg);
+            animation: shoot 2s linear infinite;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateX(-800px) translateY(600px) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✨ Happy New Year, Jagadesh! ✨</h1>
+    <p>From Hasreena <span style="color:#ff4d6d;">❤️</span></p>
+    <p>May your year shine as bright as the galaxy! 🌌</p>
+
+    <script>
+        // Create twinkling stars
+        const numStars = 150;
+        for(let i = 0; i < numStars; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            star.style.top = Math.random() * window.innerHeight + 'px';
+            star.style.left = Math.random() * window.innerWidth + 'px';
+            star.style.width = star.style.height = (Math.random() * 3 + 1) + 'px';
+            star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+            document.body.appendChild(star);
+        }
+
+        // Create multiple shooting stars
+        const numShootingStars = 10;
+        for(let i = 0; i < numShootingStars; i++) {
+            const shoot = document.createElement('div');
+            shoot.classList.add('shooting-star');
+            shoot.style.top = Math.random() * window.innerHeight/2 + 'px';
+            shoot.style.left = Math.random() * window.innerWidth + 'px';
+            shoot.style.animationDelay = Math.random() * 10 + 's';
+            shoot.style.height = (Math.random() * 60 + 40) + 'px';
+            shoot.style.opacity = Math.random() * 0.5 + 0.5;
+            document.body.appendChild(shoot);
+        }
+    </script>
+
+</body>
+</html>
